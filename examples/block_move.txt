@@ -1,0 +1,22 @@
+; Copy 8 bytes from 4600H to 4700H
+DATA: 4600
+DB: 11 22 33 44 55 66 77 88
+
+START: 4000
+21 (LXI H,4600H)
+00
+46
+11 (LXI D,4700H)
+00
+47
+0E (MVI C,08H)
+08
+7E (MOV A,M)        ; 4008 loop
+12 (STAX D)
+23 (INX H)
+13 (INX D)
+0D (DCR C)
+C2 (JNZ 4008H)
+08
+40
+76 (HLT)
