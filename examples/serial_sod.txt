@@ -1,0 +1,31 @@
+; Bit-bang the byte 'A' (41H) out of SOD, LSB first (~121 T per bit)
+START: 4000
+31
+00
+50
+06 (MVI B,41H)
+41
+0E (MVI C,08H)
+08
+78 (MOV A,B)        ; 4007 loop
+0F (RRC)
+47 (MOV B,A)
+3E (MVI A,40H)      ; SDE
+40
+D2 (JNC 4011H)
+11
+40
+F6 (ORI 80H)        ; SOD=1
+80
+30 (SIM)            ; 4011
+16 (MVI D,05H)
+05
+15 (DCR D)          ; 4014
+C2 (JNZ 4014H)
+14
+40
+0D (DCR C)
+C2 (JNZ 4007H)
+07
+40
+76 (HLT)

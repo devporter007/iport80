@@ -1,0 +1,28 @@
+; Add the two bytes at 4500H and 4501H, store the sum at 4502H (carry at 4503H)
+DATA: 4500
+3F
+D2
+
+START: 4000
+3A (LDA 4500H)
+00
+45
+47 (MOV B,A)
+3A (LDA 4501H)
+01
+45
+0E (MVI C,00H)
+00
+80 (ADD B)
+D2 (JNC 4010H)
+10
+40
+0C (INR C)
+32 (STA 4502H)      ; 4010
+02
+45
+79 (MOV A,C)
+32 (STA 4503H)
+03
+45
+76 (HLT)

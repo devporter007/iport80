@@ -1,0 +1,31 @@
+; BCD up-counter 00..09 written to port 01 with a software delay between counts.
+; Shows clock-accurate timing: check the T= stamps on each OUT in the report.
+START: 4000
+31 (LXI SP,5000H)
+00
+50
+3E (MVI A,00H)
+00
+D3 (OUT 01H)        ; 4005 loop
+01
+CD (CALL 4020H)
+20
+40
+C6 (ADI 01H)
+01
+27 (DAA)
+FE (CPI 10H)
+10
+C2 (JNZ 4005H)
+05
+40
+76 (HLT)
+
+DATA: 4020          ; delay subroutine: 7 + 9*(4+10) + (4+7) + 10 = 154 T
+0E (MVI C,0AH)
+0A
+0D (DCR C)          ; 4022
+C2 (JNZ 4022H)
+22
+40
+C9 (RET)

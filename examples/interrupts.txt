@@ -1,0 +1,39 @@
+; Interrupt demo: the main program sleeps in HLT; RST 7.5 and RST 5.5 fire at
+; fixed T-states and each handler counts its hits. TRAP fires once at the end.
+IRQ: RST7.5 @ 300
+IRQ: RST5.5 @ 900
+IRQ: RST7.5 @ 1500
+IRQ: TRAP   @ 2500
+
+DATA: 002C          ; RST 5.5 vector
+C3 (JMP 4100H)
+00
+41
+DATA: 003C          ; RST 7.5 vector
+C3 (JMP 4110H)
+10
+41
+DATA: 0024          ; TRAP vector
+76 (HLT)            ; stop here - DI'd and nothing else scheduled
+
+DATA: 4100          ; RST 5.5 handler: INR C
+0C (INR C)
+FB (EI)
+C9 (RET)
+DATA: 4110          ; RST 7.5 handler: INR B
+04 (INR B)
+FB (EI)
+C9 (RET)
+
+START: 4000
+31 (LXI SP,5000H)
+00
+50
+3E (MVI A,08H)      ; SIM: MSE=1, unmask 7.5/6.5/5.5
+08
+30 (SIM)
+FB (EI)             ; 4006
+76 (HLT)            ; 4007 wait for an interrupt
+C3 (JMP 4007H)
+07
+40
